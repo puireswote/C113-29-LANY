@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>private playlist — for your eyes only</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <div class="ocean-bg" id="oceanBg"></div>
+  <div class="depth-overlay" id="depthOverlay"></div>
+  <canvas id="stars"></canvas>
+  <div class="grain"></div>
+
+  <!-- ================= THUMBPRINT GATE ================= -->
+  <section class="gate" id="gate">
+    <div class="gate__moon">
+      <svg viewBox="0 0 100 100" width="56" height="56">
+        <path d="M62 8C40 8 22 26 22 50s18 42 40 42c6 0 12-1.2 17-3.4C61 82 44 68 44 48S61 14 79 8.4C74 8.2 68 8 62 8z"
+          fill="#C8DCE8" opacity="0.9" />
+      </svg>
+    </div>
+    <p class="gate__eyebrow">PRIVATE PLAYLIST</p>
+    <h1 class="gate__title">DARI DARREL<br />UNTUK ZEISHA </h1>
+
+    <!-- THUMBPRINT HEART LOCK — tap the right thumb to "press" it in -->
+    <div class="thumb-gate">
+      <svg class="thumb-gate__svg" viewBox="-20 -20 280 240" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <path id="thumbShape"
+            d="M 0,-55 C 28,-55 46,-28 46,4 C 46,36 24,58 0,78 C -24,58 -46,36 -46,4 C -46,-28 -28,-55 0,-55 Z" />
+          <clipPath id="clipThumbLeft" clipPathUnits="userSpaceOnUse">
+            <use href="#thumbShape" transform="translate(95,95) rotate(-30)" />
+          </clipPath>
+          <clipPath id="clipThumbRight" clipPathUnits="userSpaceOnUse">
+            <use href="#thumbShape" transform="translate(145,95) rotate(30)" />
+          </clipPath>
+        </defs>
+
+        <!-- LEFT THUMB — already pressed / solid -->
+        <g class="thumb thumb--left is-solid">
+          <use href="#thumbShape" class="thumb__base" transform="translate(95,95) rotate(-30)" />
+          <g clip-path="url(#clipThumbLeft)">
+            <g class="thumb__ridges" transform="translate(95,95) rotate(-30)">
+              <use href="#thumbShape" class="thumb__ridge" transform="scale(0.95)" />
+              <use href="#thumbShape" class="thumb__ridge" transform="scale(0.88)" />
+              <use href="#thumbShape" class="thumb__ridge" transform="scale(0.81)" />
+              <use href="#thumbShape" class="thumb__ridge" transform="scale(0.74)" />
+              <use href="#thumbShape" class="thumb__ridge" transform="scale(0.67)" />
+              <use href="#thumbShape" class="thumb__ridge" transform="scale(0.60)" />
+              <use href="#thumbShape" class="thumb__ridge" transform="scale(0.53)" />
+              <use href="#thumbShape" class="thumb__ridge" transform="scale(0.46)" />
+              <use href="#thumbShape" class="thumb__ridge" transform="scale(0.39)" />
+              <use href="#thumbShape" class="thumb__ridge" transform="scale(0.32)" />
+              <use href="#thumbShape" class="thumb__ridge" transform="scale(0.25)" />
+              <use href="#thumbShape" class="thumb__ridge" transform="scale(0.18)" />
+              <use href="#thumbShape" class="thumb__ridge" transform="scale(0.11)" />
+            </g>
+          </g>
+        </g>
+
+        <!-- RIGHT THUMB — tap to press it in and complete the heart -->
+        <g class="thumb thumb--right" id="thumbRight" role="button" tabindex="0" aria-pressed="false"
+          aria-label="Tap to press your thumbprint">
+          <use href="#thumbShape" class="thumb__base" transform="translate(145,95) rotate(30)" />
+          <g clip-path="url(#clipThumbRight)">
+            <g class="thumb__ridges" transform="translate(145,95) rotate(30)">
+              <use href="#thumbShape" class="thumb__ridge" transform="scale(0.95)" />
+              <use href="#thumbShape" class="thumb__ridge" transform="scale(0.88)" />
+              <use href="#thumbShape" class="thumb__ridge" transform="scale(0.81)" />
+              <use href="#thumbShape" class="thumb__ridge" transform="scale(0.74)" />
+              <use href="#thumbShape" class="thumb__ridge" transform="scale(0.67)" />
+              <use href="#thumbShape" class="thumb__ridge" transform="scale(0.60)" />
+              <use href="#thumbShape" class="thumb__ridge" transform="scale(0.53)" />
+              <use href="#thumbShape" class="thumb__ridge" transform="scale(0.46)" />
+              <use href="#thumbShape" class="thumb__ridge" transform="scale(0.39)" />
+              <use href="#thumbShape" class="thumb__ridge" transform="scale(0.32)" />
+              <use href="#thumbShape" class="thumb__ridge" transform="scale(0.25)" />
+              <use href="#thumbShape" class="thumb__ridge" transform="scale(0.18)" />
+              <use href="#thumbShape" class="thumb__ridge" transform="scale(0.11)" />
+            </g>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <p class="gate__hint" id="gateHint">press your thumb here to unlock.</p>
+  </section>
+
+  <!-- ================= NAV ================= -->
+  <nav class="nav" id="nav" aria-hidden="true">
+    <div class="nav__brand">
+      <svg viewBox="0 0 24 24" width="17" height="17">
+        <path
+          d="M12 3a8 8 0 0 0-8 8v5a2 2 0 0 0 2 2h1v-7H5v-1a7 7 0 0 1 14 0v1h-2v7h1a2 2 0 0 0 2-2v-5a8 8 0 0 0-8-8z" />
+      </svg>
+      <span>PRIVATE PLAYLIST</span>
+    </div>
+    <div class="nav__links">
+      <a href="#letter" data-nav>THE LETTER</a>
+      <a href="#tracks" data-nav>TRACKS</a>
+      <a href="#camera-roll" data-nav>CAMERA ROLL</a>
+    </div>
+    <div class="nav__motto">NOW / ALWAYS</div>
+  </nav>
+
+  <!-- ================= MINI PLAYER ================= -->
+  <div class="mini-player" id="miniPlayer">
+    <div class="mini-vinyl" id="miniVinyl">
+      <div class="mini-vinyl__hole"></div>
+    </div>
+    <div class="mini-player__meta">
+      <p class="mini-player__title" id="miniTitle">XXL</p>
+      <p class="mini-player__artist">LANY</p>
+    </div>
+    <div class="mini-player__eq" id="miniEq"><span></span><span></span><span></span><span></span></div>
+    <button class="mini-player__btn" id="miniPlayBtn" aria-label="Play or pause">
+      <svg class="icon-play" viewBox="0 0 24 24">
+        <path d="M8 5v14l11-7z" />
+      </svg>
+      <svg class="icon-pause" viewBox="0 0 24 24" style="display:none">
+        <path d="M6 5h4v14H6zM14 5h4v14h-4z" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- ================= ALBUM ================= -->
+  <main class="album" id="album" aria-hidden="true">
+
+    <!-- 01 — PLAYER / HERO -->
+    <section class="section player-section" id="player">
+      <div class="player">
+
+        <div class="player__side player__side--left">
+          <p class="player__side-label">SIDE A / TRACK 01</p>
+          <h2 class="player__side-title">the blue<br /><em>hour mix</em></h2>
+          <div class="player__note">
+            <p class="player__note-meta"><span id="noteTime">02:14</span> — <span id="noteTrack">MALIBU NIGHTS</span>
+            </p>
+            <p class="player__note-desc">for the nights that feel like a memory before they are over.</p>
+          </div>
+        </div>
+
+        <div class="player__center">
+          <span class="player__tag" id="heroTag">BLUE HOUR</span>
+          <div class="player__ring">
+            <div class="player__vinyl" id="heroVinyl">
+              <div class="player__art" id="heroArt"><img src="assets/cover-art.png" alt="Album artwork" /></div>
+              <div class="player__vinyl-hole"></div>
+            </div>
+          </div>
+
+          <p class="player__eyebrow">NOW PLAYING</p>
+          <h2 class="player__song" id="songTitle">XXL</h2>
+          <p class="player__artist">LANY <span>/</span> PRIVATE PLAYLIST</p>
+
+          <div class="player__progress">
+            <div class="player__progress-bar" id="progressBar">
+              <div class="player__progress-fill" id="progressFill"></div>
+            </div>
+            <div class="player__time"><span id="timeCurrent">01:42</span><span id="timeTotal">03:36</span></div>
+          </div>
+
+          <div class="player__controls">
+            <button class="player__btn" id="prevBtn" aria-label="Previous"><svg viewBox="0 0 24 24">
+                <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z" />
+              </svg></button>
+            <button class="player__btn" id="heartBtn" aria-label="Favorite"><svg viewBox="0 0 24 24">
+                <path
+                  d="M12 21s-6.7-4.3-9.3-8.1C1.1 10.5 1.7 7.4 4.2 5.9c2.1-1.3 4.7-.8 6.1 1.1L12 8.9l1.7-1.9c1.4-1.9 4-2.4 6.1-1.1 2.5 1.5 3.1 4.6 1.5 7-2.6 3.8-9.3 8.1-9.3 8.1z" />
+              </svg></button>
+            <button class="player__btn player__btn--main" id="playBtn" aria-label="Play or pause">
+              <svg class="icon-play" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+              <svg class="icon-pause" viewBox="0 0 24 24" style="display:none">
+                <path d="M6 5h4v14H6zM14 5h4v14h-4z" />
+              </svg>
+            </button>
+            <button class="player__btn" id="nextBtn" aria-label="Next"><svg viewBox="0 0 24 24">
+                <path d="M16 6h2v12h-2zM6 6l8.5 6L6 18z" />
+              </svg></button>
+            <button class="player__btn" id="repeatBtn" aria-label="Repeat"><svg viewBox="0 0 24 24">
+                <path d="M7 7h8v3l4-4-4-4v3H5v6h2zm10 10H9v-3l-4 4 4 4v-3h12v-6h-2z" />
+              </svg></button>
+          </div>
+
+          <audio id="audio" preload="auto" loop>
+            <source src="" type="audio/mpeg" />
+          </audio>
+          <p class="player__caption">this song reminded me of you. <svg viewBox="0 0 24 24" width="13" height="13">
+              <path d="M4 17h2v-4H4v4zm4 3h2V9H8v11zm4 2h2V4h-2v18zm4-6h2v-8h-2v8zm4 3h2v-3h-2v3z" />
+            </svg></p>
+        </div>
+
+        <div class="player__side player__side--right">
+          <p class="player__side-label">SIDE B / REPEAT</p>
+          <h2 class="player__side-title">always<br /><em>you.</em></h2>
+          <div class="player__side-orbit"><span class="player__side-dot"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 — HAPPY BIRTHDAY -->
+    <section class="section birthday-section" id="birthday">
+      <div class="birthday__text">
+        <p class="eyebrow">03 / FOR THE ONE I CHOOSE</p>
+        <h2 class="birthday__title">happy<br />birthday,<br /><em>my love.</em></h2>
+        <p class="birthday__subtitle">another year of you. another year I'm lucky enough to know you.</p>
+      </div>
+
+      <!-- Struktur Printer Slot 2x6 Photo Strip -->
+      <div class="birthday__printer-container">
+        <div class="printer-slot">
+          <div class="printer-slot__lip"></div>
+        </div>
+        <div class="printer-mask">
+          <div class="photo-strip">
+            <img src="assets/2x6.png" id="birthdayPhotoStrip" alt="Photo Strip 2x6" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 — ORBIT -->
+    <section class="section orbit-section" id="orbit">
+      <div class="orbit__number" id="birthdayNumber">24</div>
+      <div class="orbit__text">
+        <p class="eyebrow">ANOTHER ORBIT AROUND THE SUN</p>
+        <h2 class="orbit__title">the world is<br />better<br /><em>with you in it.</em></h2>
+        <p class="orbit__date" id="orbitDate">12.08.2000 — ∞</p>
+      </div>
+    </section>
+
+    <!-- 04 — THE LETTER -->
+    <section class="section letter-section" id="letter">
+      <p class="eyebrow">02 / A LETTER I COULDN'T FIT INTO A TEXT</p>
+      <h2 class="section-heading">a letter for<br /><em>the both of us.</em></h2>
+      <div class="letter-card">
+        <div class="letter-card__stamp"><svg viewBox="0 0 100 100" width="30" height="30">
+            <path
+              d="M62 8C40 8 22 26 22 50s18 42 40 42c6 0 12-1.2 17-3.4C61 82 44 68 44 48S61 14 79 8.4C74 8.2 68 8 62 8z"
+              fill="#315D88" />
+          </svg></div>
+        <p class="letter-card__date" id="letterDate">08 / 28 — 3:14 AM</p>
+        <p class="letter-card__body">
+          DEAR YOU,<br /><br />
+          I keep starting texts I never send, so I'm putting it here instead, where there's room for
+          all of it. Thank you for being the kind of person who makes ordinary nights feel like the
+          best track on the album. I notice the small things — the way you laugh before the joke
+          even lands, the way you show up, the way loving you has never once felt complicated.<br /><br />
+          I hope this year hands you everything you deserve and then a little more, just because.
+          I'll be here for all of it — the good days, the loud days, the quiet ones too.<br /><br />
+          happy birthday. I mean that in every sense of the word.<br /><br />
+          love, me ♡
+        </p>
+      </div>
+    </section>
+
+    <!-- 05 — TRACKS -->
+    <section class="section tracks-section" id="tracks">
+      <div class="tracks__side">
+        <p class="eyebrow">05 / PRIVATE PLAYLIST</p>
+        <h2 class="tracks__title">tracks i<br /><em>associate</em><br />with you</h2>
+        <p class="tracks__subtitle">Not every song is a love song. Sometimes it is just a song that knows the exact
+          shape of missing you.</p>
+        <p class="tracks__tag">⟲ SIDE A / 05 TRACKS</p>
+      </div>
+      <div class="tracklist" id="tracklist"></div>
+    </section>
+
+    <!-- 06 — CAMERA ROLL -->
+    <section class="section photoalbum-section" id="camera-roll">
+      <p class="eyebrow">06 / CAMERA ROLL</p>
+      <h2 class="section-heading">you, through my<br /><em>camera roll.</em></h2>
+      <div class="photo-collage" id="photoCollage"></div>
+    </section>
+
+    <!-- 07 — LYRICS -->
+    <section class="section lyrics-section" id="lyrics">
+      <p class="eyebrow">07 / SUBTITLES FOR US</p>
+      <h2 class="lyrics__title">if i could describe<br /><em>you in a song...</em></h2>
+      <div class="lyrics__quote">
+        <p class="lyrics__quote-text" id="lyricQuote">&ldquo;you make the ordinary feel<br /><em>like a
+            movie.</em>&rdquo;</p>
+        <p class="lyrics__quote-attr" id="lyricAttr">— A LINE I KEEP HEARING IN MY HEAD</p>
+      </div>
+    </section>
+
+    <!-- 08 — SIDE B -->
+    <section class="section sideb-section" id="sideb">
+      <div class="sideb__side">
+        <p class="eyebrow">08 / SIDE B</p>
+        <h2 class="sideb__title">you.</h2>
+        <p class="sideb__subtitle">the little things i love, on repeat.</p>
+      </div>
+      <div class="sideb-list" id="sidebList"></div>
+    </section>
+
+    <!-- 09 — FINAL -->
+    <section class="section final-section" id="final">
+      <div class="final__visual" id="finalVisual">
+        <!-- Default original illustration. If CONFIG.finalVisual is set,
+           script.js swaps this for your own uploaded image instead. -->
+        <g class="final__bubbles">
+          <circle cx="118" cy="18" r="3.2" />
+          <circle cx="108" cy="32" r="2.2" />
+          <circle cx="128" cy="40" r="1.6" />
+          <circle cx="112" cy="52" r="2.6" />
+        </g>
+        <g class="final__figure" transform="rotate(145 100 105)">
+          <circle cx="100" cy="45" r="12" />
+          <path d="M89,55 C82,68 82,86 90,100 L110,100 C118,86 118,68 111,55 C104,50 96,50 89,55 Z" />
+          <path class="final__limb" d="M89,58 C72,54 60,40 64,26" />
+          <path class="final__limb" d="M111,58 C128,54 140,40 136,26" />
+          <path class="final__limb" d="M93,99 C86,118 90,136 78,150" />
+          <path class="final__limb" d="M107,99 C114,118 110,136 122,150" />
+        </g>
+        </svg>
+      </div>
+      <p class="eyebrow eyebrow--light">09 / OUTRO</p>
+      <h2 class="final__prompt">and if you ever<br /><em>forget...</em></h2>
+      <div class="final__lines" id="finalLines">
+        <p>you are loved.</p>
+        <p>you are wanted.</p>
+        <p>you are enough.</p>
+        <p>you are someone's favorite person.</p>
+        <p>and you will always have a little piece of my heart.</p>
+      </div>
+      <h2 class="final__love">I LOVE YOU.</h2>
+      <p class="final__subtitle">happy birthday, my favorite human.</p>
+      <button class="final__replay" id="replayBtn">PLAY IT AGAIN ♡</button>
+    </section>
+
+  </main>
+
+  <!-- CAMERA ROLL — caption modal (mobile: tap a photo to read the full caption
+       instead of it overflowing the polaroid strip) -->
+  <div class="photo-modal" id="photoModal">
+    <div class="photo-modal__backdrop" data-photo-modal-close></div>
+    <div class="photo-modal__card">
+      <button class="photo-modal__close" id="photoModalClose" aria-label="Close">&times;</button>
+      <img class="photo-modal__img" id="photoModalImg" src="" alt="" />
+      <p class="photo-modal__caption" id="photoModalCaption"></p>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
