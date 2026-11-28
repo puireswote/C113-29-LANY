@@ -18,7 +18,9 @@ document.addEventListener("DOMContentLoaded", () => {
   window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   populateContent();
   setupOceanBg();
-  setupDepthOverlay();
+  // setupDepthOverlay() sengaja tidak dipanggil: teks di situs ini sekarang
+  // navy di atas background pink, jadi lapisan penggelap hitam akan membuat
+  // section bawah tidak terbaca. Aktifkan lagi kalau background diganti foto.
   setupStarfield();
   setupGate();
   setupPlayer();
