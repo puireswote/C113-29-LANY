@@ -207,8 +207,8 @@ em {
 
 /* left thumb: already pressed */
 .thumb--left .thumb__base {
-  fill: var(--sky-blue);
-  stroke: var(--sky-blue);
+  fill: var(--ink);
+  stroke: var(--ink);
 }
 
 .thumb--left .thumb__ridge {
@@ -250,8 +250,8 @@ em {
 }
 
 .thumb--right.is-pressed .thumb__base {
-  fill: var(--sky-blue);
-  stroke: var(--sky-blue);
+  fill: var(--ink);
+  stroke: var(--ink);
   animation: none;
 }
 
