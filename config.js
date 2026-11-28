@@ -17,15 +17,15 @@ const CONFIG = {
   finalVisual: "",
 
   // ---- birthday basics ----
-  birthdayNumber: 24,
-  orbitDate: "12.08.2000 — ∞",     // shown under "the world is better with you in it."
+  birthdayNumber: 25,
+  orbitDate: "29.11.2001 — ∞",     // shown under "the world is better with you in it."
   letterDate: "08 / 28 — 3:14 AM",
 
   // ---- player ----
   heroTag: "BLUE HOUR",
-  songTitle: "XXL",
+  songTitle: "No",
   artist: "LANY",
-  audioSrc: "LANY - XXL.mp3",                    // paste a real / licensed, publicly playable audio URL here
+  audioSrc: "LANY - No.mp3",                    // paste a real / licensed, publicly playable audio URL here
   totalDuration: "03:06",
 
   // ---- images ----
@@ -35,44 +35,44 @@ const CONFIG = {
   // ---- tracklist (05) ----
   tracks: [
     {
-      no: "01", title: "ILYSB", album: "LANY", duration: "03:38", photo: "assets/album-1.jpg",
-      why: "this one's just... obvious. it's been our song since before we called it that."
+      no: "01", title: "Nobody else", album: "MAMA'S BOY", duration: "03:17", photo: "assets/album-1.jpg",
+      why: "There’s a quiet kind of magic in knowing there’s nobody else I’d rather be beside"
     },
     {
-      no: "02", title: "you!", album: "MAMA'S BOY", duration: "03:35", photo: "assets/album-2.jpg",
-      why: "the kind of bright that feels like you walking into every room."
+      no: "02", title: "Out of my league", album: "A BEAUTIFUL BLUR", duration: "03:26", photo: "assets/album-2.jpg",
+      why: "Loving you feels like reaching for the stars and still wanting to try"
     },
     {
-      no: "03", title: "Malibu Nights", album: "MALIBU NIGHTS", duration: "04:46", photo: "assets/album-3.jpg",
-      why: "the slow one. the one for late nights when neither of us wants to say goodnight yet."
+      no: "03", title: "Anything 4 u", album: "MAMA'S BOY", duration: "03:14", photo: "assets/album-3.jpg",
+      why: "I’d still drop everything just to be there for you"
     },
     {
-      no: "04", title: "last forever", album: "SOFT", duration: "03:43", photo: "assets/album-4.jpg",
-      why: "wishful thinking hoping we'd last forever, while everything falls apart."
+      no: "04", title: "ILYSB", album: "LANY", duration: "03:31", photo: "assets/album-4.jpg",
+      why: "Some feelings don’t need loud words just being next to you says it all"
     },
     {
-      no: "05", title: "dna", album: "GG BB XX", duration: "02:57", photo: "assets/album-5.jpg",
-      why: "this is the one that sounds like wherever we end up next. I'm not worried, as long as it's with you."
+      no: "05", title: "You!", album: "MAMA'S BOY", duration: "04:34", photo: "assets/album-5.jpg",
+      why: "Every quiet moment feels complete when I’m with you"
     }
   ],
 
   // ---- camera roll (06) ----
   photos: [
-    { src: "assets/photo-placeholder-2.png", caption: "you look so good when you're smiling.", size: "sm", rotate: -4 },
-    { src: "assets/photo-placeholder-3.png", caption: "I just want to see you happy, that's all I ever wanted.", size: "lg", rotate: 3 },
-    { src: "assets/photo-placeholder-4.png", caption: "saved this one because you looked happy.", size: "md", rotate: -2 },
-    { src: "assets/photo-placeholder-5.png", caption: "my heart won't let me delete these from my camera roll.", size: "sm", rotate: 5 },
-    { src: "assets/photo-placeholder-6.png", caption: "it's 3 AM and I'm thinking about you.", size: "md", rotate: -6 },
-    { src: "assets/photo-placeholder-1.png", caption: "never thought I’d love somebody like I love you.", size: "lg", rotate: 2 }
+    { src: "assets/photo-placeholder-2.png", caption: "", size: "sm", rotate: -4 },
+    { src: "assets/photo-placeholder-3.png", caption: "", size: "lg", rotate: 3 },
+    { src: "assets/photo-placeholder-4.png", caption: "", size: "md", rotate: -2 },
+    { src: "assets/photo-placeholder-5.png", caption: "", size: "sm", rotate: 5 },
+    { src: "assets/photo-placeholder-6.png", caption: "", size: "md", rotate: -6 },
+    { src: "assets/photo-placeholder-1.png", caption: "", size: "lg", rotate: 2 }
   ],
 
   // ---- side B (08) ----
   sideB: [
-    "your voice",
-    "the way you get excited about things",
-    "your stupid jokes",
-    "how you make me feel chosen",
+    "You always make me smile",
+    "You understand me like no one else",
+    "Being with you feels like home",
+    "You support me even on my worst days",
     "the little things you don't realize I notice",
-    "you."
+    "Every moment with you feels special"
   ]
 };
