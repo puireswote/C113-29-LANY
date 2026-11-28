@@ -1,5 +1,5 @@
 :root {
-  --midnight: #FF5C77;
+  --midnight: #0A1B33;
   --deep-blue: #0D2947;
   --lany-blue: #315D88;
   --sky-blue: #8EB8D8;
@@ -26,7 +26,7 @@ html {
 
 body {
   margin: 0;
-  background: !important var(--pinky);
+  background: var(--midnight);
   color: var(--off-white);
   font-family: var(--font-body);
   overflow-x: hidden;
@@ -158,7 +158,7 @@ em {
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: .28em;
-  color: white;
+  color: var(--eyebrow-blue);
   margin: 0 0 18px;
 }
 
@@ -167,13 +167,13 @@ em {
   font-size: clamp(1rem, 7vw, 2rem);
   line-height: 1.5;
   margin: 0 0 38px;
-  color: white;
+  color: #fa4b7f;
 }
 
 .gate__hint {
   margin-top: 22px;
   font-size: 13px;
-  color: white;
+  color: rgba(245, 243, 238, .5);
   font-style: italic;
 }
 
