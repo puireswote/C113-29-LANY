@@ -72,7 +72,7 @@ const CONFIG = {
     "You understand me like no one else",
     "Being with you feels like home",
     "You support me even on my worst days",
-    "the little things you don't realize I notice",
+    "Your laugh is my favorite sound",
     "Every moment with you feels special"
   ]
 };
