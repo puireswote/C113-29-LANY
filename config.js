@@ -19,7 +19,7 @@ const CONFIG = {
   // ---- birthday basics ----
   birthdayNumber: 25,
   orbitDate: "29.11.2001 — ∞",     // shown under "the world is better with you in it."
-  letterDate: "08 / 28 — 3:14 AM",
+  letterDate: "11 / 29 — 3:14 AM",
 
   // ---- player ----
   heroTag: "BLUE HOUR",
